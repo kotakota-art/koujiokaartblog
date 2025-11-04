@@ -1,0 +1,553 @@
+/* =========================================
+
+   Koujioka Art - Natural × Pink × Soft Gold
+
+========================================= */
+
+
+
+/* --- 緊急：黒オーバーレイ類を無効化（保険） --- */
+
+html, body { background:#F8F6F2 !important; color:#3B3A36 !important; }
+
+
+
+.overlay, .backdrop, .scrim, .mask, .modal-backdrop,
+
+.cover-overlay, .hero-overlay, .page-overlay,
+
+[class*="overlay"], [class*="backdrop"], [class*="scrim"] { display:none !important; opacity:0 !important; }
+
+
+
+/* ヒーローとサポートセクション以外の ::before, ::after を無効化 */
+
+body > *:not(.hero-section):not(.support-us) [class*="cover"]::before,
+
+body > *:not(.hero-section):not(.support-us) [class*="cover"]::after,
+
+body > *:not(.hero-section):not(.support-us) [class*="hero"]::before,
+
+body > *:not(.hero-section):not(.support-us) [class*="hero"]::after { content:none !important; display:none !important; }
+
+
+
+div[style*="position: fixed"][style*="top: 0"][style*="left: 0"][style*="right: 0"][style*="bottom: 0"] { display:none !important; opacity:0 !important; }
+
+
+
+body > *:not(.hero-section):not(.support-us) * { mix-blend-mode:normal !important; filter:none !important; }
+
+
+
+/* --- 色と影 --- */
+
+:root{
+
+  --cream:#F8F6F2;
+
+  --ink:#3B3A36;
+
+  --muted:#6B6965;
+
+  --pink:#D8A39D;
+
+  --edge:#E9E3DC;
+
+  --gold-soft:#CBB26A;   /* 落ち着いた金 */
+
+  --gold-fade:#EDE3B9;   /* 淡金のハイライト */
+
+  --green-shadow:rgba(80,90,60,.25); /* 森色の柔らかい影 */
+
+}
+
+
+
+/* --- 全体 --- */
+
+*{box-sizing:border-box}
+
+body{
+
+  background:var(--cream);
+
+  color:var(--ink);
+
+  font-family:"Noto Sans JP", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", sans-serif;
+
+  margin:0;
+
+  line-height:1.8;
+
+}
+
+img{max-width:100%; height:auto; display:block}
+
+
+
+/* =========================================
+
+   ヒーロー
+
+========================================= */
+
+.hero-section{
+
+  position:relative;
+
+  min-height:100vh;
+
+  height:100vh;
+
+  display:flex; align-items:center; justify-content:center;
+
+  text-align:center;
+
+  /* ↓ ヒーロー背景画像がある場合は差し替え */
+
+  background:
+
+    radial-gradient(40vw 40vw at 60% 40%, rgba(237,227,185,.22), transparent 70%),
+
+    url("images/main_background.jpg") center/cover no-repeat;
+
+  overflow:hidden;
+
+}
+
+.hero-section::after{
+
+  content:"";
+
+  position:absolute; inset:0;
+
+  pointer-events:none;
+
+  mix-blend-mode:soft-light;
+
+}
+
+.hero-content{ position:relative; padding:6vh 20px; text-align:center !important; }
+
+
+
+/* 見出し（ヒーロー） */
+
+.hero-section h1{
+
+  font-family:"Noto Serif JP", serif !important;
+
+  font-weight:700 !important;
+
+  margin:0 0 22px !important;
+
+  font-size:clamp(28px, 4.6vw, 44px) !important;
+
+  letter-spacing:.07em !important;
+
+  color:#fff !important;
+
+  position:relative !important;
+
+  padding:16px 32px !important;
+
+  display:inline-block !important;
+
+  /* 修正 1: 黒い帯を薄くする (0.65 -> 0.45) */
+
+  background:rgba(0,0,0,0.45) !important;
+
+  border-radius:10px !important;
+
+  text-shadow:0 2px 8px rgba(0,0,0,0.4) !important;
+
+  box-shadow:0 4px 16px rgba(0,0,0,0.3) !important;
+
+  opacity:1 !important;
+
+  -webkit-text-fill-color:initial !important;
+
+  background-clip:initial !important;
+
+  -webkit-background-clip:initial !important;
+
+}
+
+
+
+/* ヒーローのボタン群 */
+
+.hero-buttons{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap }
+
+
+
+/* =========================================
+
+   ボタン（全体統一）
+
+========================================= */
+
+.button, button, .btn, a.button{
+
+  display:inline-block;
+
+  border-radius:12px;
+
+  background:rgba(216,163,157,.92);
+
+  color:#fff; text-decoration:none;
+
+  border:1.5px solid var(--gold-soft);
+
+  padding:.85em 1.4em;
+
+  font-weight:600; letter-spacing:.04em;
+
+  box-shadow:
+
+    0 6px 18px var(--green-shadow),
+
+    inset 0 1px 0 rgba(255,255,255,.35);
+
+  text-shadow:
+
+    0 1px 0 rgba(255,255,255,.25),
+
+    0 2px 6px rgba(0,0,0,.18);
+
+  transition:all .22s ease;
+
+  cursor:pointer;
+
+  backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+
+}
+
+.button:hover, button:hover, .btn:hover, a.button:hover{
+
+  background:linear-gradient(145deg, rgba(216,163,157,.98), var(--gold-fade));
+
+  color:var(--ink);
+
+  transform:translateY(-2px);
+
+  box-shadow:
+
+    0 10px 22px var(--green-shadow),
+
+    inset 0 1px 0 rgba(255,255,255,.45);
+
+}
+
+
+
+/* =========================================
+
+   セクション共通
+
+========================================= */
+
+.section{ padding:64px 20px }
+
+.container{ max-width:1040px; margin:0 auto }
+
+
+
+/* 見出し（セクション） */
+
+.section h2{
+
+  font-family:"Noto Serif JP", serif;
+
+  font-weight:700;
+
+  margin:0 0 16px;
+
+  font-size:clamp(22px, 3.6vw, 32px);
+
+  letter-spacing:.04em;
+
+  background:linear-gradient(90deg, var(--gold-fade), var(--gold-soft));
+
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+
+  background-clip:text;
+
+  text-shadow:0 1px 3px var(--green-shadow);
+
+  text-align:center;
+
+}
+
+
+
+/* 装飾ライン */
+
+.section h2 + p,
+
+.section h2 + ul{ margin-top:10px }
+
+hr, .title-underline{
+
+  height:2px; width:64px; margin:10px auto 22px; border:0;
+
+  background:linear-gradient(90deg, var(--pink), var(--gold-fade));
+
+  border-radius:2px;
+
+}
+
+
+
+/* アイコン/チェック */
+
+.checkmark{ color:var(--gold-soft); font-weight:700; margin-right:.35em }
+
+.icon{ margin-right:.35em }
+
+
+
+/* センター配置ボタン */
+
+.center-button{ text-align:center; margin-top:22px }
+
+
+
+/* =========================================
+
+   ギャラリー
+
+========================================= */
+
+.gallery-section p{ margin-bottom:18px; text-align:center; }
+
+.gallery-grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(3, 1fr);
+
+  gap:14px;
+
+}
+
+/* 修正 2: ギャラリーの画像を同じ大きさにする */
+
+.gallery-grid img {
+
+  width: 100%;
+
+  height: 250px; /* 例: 高さ250pxに統一 */
+
+  object-fit: cover; /* 画像をトリミングして枠いっぱいに表示 */
+
+}
+
+@media (max-width:900px){
+
+  .gallery-grid{ grid-template-columns:repeat(2, 1fr) }
+
+}
+
+@media (max-width:560px){
+
+  .gallery-grid{ grid-template-columns:1fr }
+
+}
+
+
+
+/* =========================================
+
+   ニュース & お知らせ
+
+========================================= */
+
+.news-section{
+
+  background:#FBF9FF6;
+
+  border-top:1px solid var(--edge);
+
+  border-bottom:1px solid var(--edge);
+
+}
+
+.news-item{ background:#fff; border:1px solid #eee; padding:16px; border-radius:8px; margin:14px auto; max-width:800px; }
+
+.news-item h3{ text-align:center; }
+
+.read-more{
+
+  display:inline-block; margin-top:6px; text-decoration:none; font-weight:600; color:var(--ink);
+
+  border-bottom:1px solid var(--gold-soft); padding-bottom:2px;
+
+}
+
+.read-more:hover{ color:var(--pink) }
+
+
+
+/* =========================================
+
+   支援セクション（英語ブロック）
+
+========================================= */
+
+.support-us{
+
+  position:relative !important;
+
+  background:url('images/gallery_sample4.jpg') center/cover no-repeat !important;
+
+  color:#fff !important;
+
+  text-align:center !important;
+
+  padding:80px 0 !important;
+
+}
+
+.support-us::before{
+
+  content:"" !important;
+
+  position:absolute !important;
+
+  inset:0 !important;
+
+  background:rgba(0,0,0,0.38) !important;
+
+  z-index:0 !important;
+
+}
+
+.support-us > *{
+
+  position:relative !important;
+
+  z-index:1 !important;
+
+}
+
+.support-us .container{ text-align:center }
+
+.support-us h2{ margin-bottom:10px; color:#fff !important; }
+
+.support-us p{ max-width:720px; margin:0 auto 18px; text-align:center; color:#fff !important; }
+
+
+
+/* =========================================
+
+   フッター
+
+========================================= */
+
+.site-footer{
+
+  background:#5A5A5A; color:#fff;
+
+  border-top:1px solid var(--edge);
+
+  padding:32px 16px; text-align:center;
+
+}
+
+.site-footer a{ color:#fff; text-decoration:none }
+
+.site-footer a:hover{ color:var(--pink); opacity:.9 }
+
+.footer-title{ font-weight:700; letter-spacing:.05em; margin:0 0 8px }
+
+.footer-icons{ display:flex; gap:14px; justify-content:center; margin:8px 0 10px }
+
+.footer-icons i{ font-size:20px }
+
+
+
+/* =========================================
+
+   ライトボックス / フルスクリーン（あなたのJSに合わせる）
+
+========================================= */
+
+.gallery-fullscreen-overlay{
+
+  position:fixed; inset:0; width:100vw; height:100vh;
+
+  display:flex; align-items:center; justify-content:center;
+
+  background:rgba(0,0,0,.95); z-index:99999;
+
+  opacity:0; visibility:hidden; pointer-events:none;
+
+  transition:opacity .3s ease, visibility .3s ease;
+
+}
+
+.gallery-fullscreen-overlay.open{ opacity:1; visibility:visible; pointer-events:auto }
+
+.gallery-fullscreen-inner{ max-width:95vw; max-height:95vh; position:relative; display:flex; align-items:center; justify-content:center }
+
+.gallery-fullscreen-inner img{
+
+  max-width:95vw; max-height:95vh; object-fit:contain; border-radius:4px;
+
+  box-shadow:0 20px 60px rgba(0,0,0,.8);
+
+}
+
+.gallery-fullscreen-close{
+
+  position:absolute; top:15px; right:15px;
+
+  background:rgba(0,0,0,.6); border:1px solid rgba(255,255,255,.8);
+
+  color:#fff; width:32px; height:32px; border-radius:50%;
+
+  display:flex; align-items:center; justify-content:center;
+
+  cursor:pointer; transition:background .2s ease; font-size:20px; line-height:1; z-index:100000;
+
+}
+
+.gallery-fullscreen-close:hover{ background:rgba(0,0,0,.8) }
+
+
+
+/* （#lightbox 系は別用途のため、デフォルトのままにして衝突回避） */
+
+
+
+/* =========================================
+
+   細かなタイポ & 余白
+
+========================================= */
+
+/* タイトルと本文の中央揃えは維持 */
+
+h1, h2, h3, h4, h5, h6{ text-align:center !important; }
+
+h3{ margin:18px 0 10px; font-weight:700 }
+
+p{ margin:0 auto 12px; text-align:center !important; } 
+
+ul{ padding-left:0; text-align:center !important; list-style-position:inside; } 
+
+li{ list-style-position:inside; text-align:center !important; } 
+
+.section-image{ margin:10px auto 16px; border-radius:6px; box-shadow:0 10px 24px rgba(0,0,0,.08); } 
+
+
+
+/* 汎用的な中央揃えの指定 */
+
+.section-content, .container, .intro-text, .service-content, .art-class-info { text-align:center; }
+
+.intro-text p, .service-content p, .art-class-info p { text-align:center !important; } 
+
+.news-item p { text-align:left !important; }

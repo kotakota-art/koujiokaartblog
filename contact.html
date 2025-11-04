@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta image.pnghttp-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self';">
+    
+    <!-- SEO基本設定 -->
+    <title>お問い合わせ | 岡宏治アート | 絵画購入・教室のご相談</title>
+    <meta name="description" content="岡宏治アートへのお問い合わせページ。絵画の購入、絵画教室の詳細、オーダーメイド作品のご相談など、お気軽にお問い合わせください。">
+    <meta name="keywords" content="お問い合わせ,岡宏治,絵画購入,絵画教室,相談,オーダーメイド,アート相談">
+    <meta name="author" content="岡宏治 (Kouji Oka)">
+    <meta name="robots" content="noindex, follow">
+    
+    <!-- OGP（SNSシェア用） -->
+    <meta property="og:title" content="お問い合わせ | 岡宏治アート">
+    <meta property="og:description" content="絵画の購入、絵画教室の詳細、オーダーメイド作品のご相談など、お気軽にお問い合わせください。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://koujioka.sakura.ne.jp/contact.html">
+    <meta property="og:site_name" content="岡宏治アート">
+    <meta property="og:locale" content="ja_JP">
+    
+    <link rel="stylesheet" href="form_style.css">
+</head>
+<body>
+
+<form class="contact-form" action="https://formspree.io/f/mldopnoy" method="post">
+
+    <div class="form-group large-label-row">
+        <div class="form-label required-label">ご相談内容</div>
+        <div class="form-input-group checkbox-row">
+            <label><input type="checkbox" name="inquiry_type[]" value="ご相談"> ご相談</label>
+            <label><input type="checkbox" name="inquiry_type[]" value="お見積もり"> お見積もり</label>
+            <label><input type="checkbox" name="inquiry_type[]" value="お問い合わせ"> お問い合わせ</label>
+            <label><input type="checkbox" name="inquiry_type[]" value="その他"> その他</label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="name" class="form-label required-label">お名前</label>
+        <div class="form-input-group">
+            <input type="text" id="name" name="name" placeholder="例：あなたのお名前" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="email" class="form-label required-label">メールアドレス</label>
+        <div class="form-input-group">
+            <input type="email" id="email" name="email" placeholder="例：xxx@xxx.com" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="company" class="form-label optional-label">会社名</label>
+        <div class="form-input-group">
+            <input type="text" id="company" name="company" placeholder="例：〇〇株式会社">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="zip" class="form-label optional-label">郵便番号</label>
+        <div class="form-input-group">
+            <input type="text" id="zip" name="zip" placeholder="例：123-4567">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="pref" class="form-label optional-label">都道府県</label>
+        <div class="form-input-group">
+            <input type="text" id="pref" name="pref" placeholder="例：東京都">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="address" class="form-label optional-label">ご住所</label>
+        <div class="form-input-group">
+            <input type="text" id="address" name="address" placeholder="例：中央区銀座１２３４５">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="tel" class="form-label optional-label">お電話番号</label>
+        <div class="form-input-group">
+            <input type="tel" id="tel" name="tel" placeholder="例：03-1234-5678">
+        </div>
+    </div>
+
+    <div class="form-group message-area">
+        <label for="message" class="form-label required-label">メッセージ本文</label>
+        <div class="form-input-group">
+            <textarea id="message" name="message" rows="8" placeholder="お問い合わせ内容をご記入ください" required></textarea>
+        </div>
+    </div>
+
+    <div class="submit-button-container">
+        <button type="submit">送信する</button>
+    </div>
+
+</form>
+
+</body>
+</html>

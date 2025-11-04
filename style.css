@@ -1,0 +1,503 @@
+/* =========================================================
+   Koujioka Art — Premium Clean v2025
+   速く・読みやすく・上品に
+   (c) koujioka.sakura.ne.jp
+========================================================= */
+
+/* ---- カラー＆タイポ ---- */
+:root{
+  --bg: #FBFAF9;        /* クリーム寄りの背景 */
+  --paper: #FFFFFF;
+  --ink: #2E2B29;       /* 本文 */
+  --ink-2:#5A5754;      /* 補助テキスト */
+  --line:#EAE6E1;       /* 罫線/区切り */
+  --accent:#B98C7A;     /* 上品ピンクベージュ */
+  --accent-2:#8C6A5C;   /* 濃いアクセント（hover） */
+  --success:#1E9E61;
+  --error:#CB3A31;
+
+  --radius: 14px;
+  --shadow: 0 10px 24px rgba(0,0,0,.05);
+
+  --fs-base:16px;
+  --fs-h1: clamp(28px, 4.8vw, 44px);
+  --fs-h2: clamp(22px, 3.6vw, 32px);
+  --fs-h3: clamp(18px, 2.8vw, 24px);
+  --lh: 1.8;
+}
+
+/* ---- リセット軽め ---- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font: 400 var(--fs-base)/var(--lh) "Noto Sans JP", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; height:auto; display:block}
+a{color:var(--accent); text-decoration:none}
+a:hover{color:var(--accent-2); text-decoration:underline}
+hr{border:0; border-top:1px solid var(--line); margin:48px 0}
+
+/* ---- レイアウト土台 ---- */
+.container{width:min(1100px, 92%); margin-inline:auto}
+.section{padding: clamp(40px, 6vw, 80px) 0; background:transparent}
+.section.is-paper{background:var(--paper); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(32px, 5vw, 56px)}
+
+/* ---- 見出し ---- */
+h1,h2,h3{
+  margin:0 0 .6em;
+  letter-spacing:.02em;
+}
+h1{font-family:"Shippori Mincho", serif; font-size:var(--fs-h1)}
+h2{font-family:"Shippori Mincho", serif; font-size:var(--fs-h2); color:var(--ink)}
+h3{font-weight:700; font-size:var(--fs-h3); color:var(--ink)}
+
+/* ---- ヘッダー（ナチュラル＆ピンク強調版） ---- */
+header.site-header{
+  position:absolute; top:0; left:0; right:0; z-index:1000;
+  background:transparent;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  text-align:center;
+  padding:16px 12px 22px; /* 下を少し厚めに */
+  border-bottom:none;
+  box-shadow:none;
+}
+
+header.site-header h1{
+  font-family:"Playfair Display","Shippori Mincho",serif;
+  font-size:clamp(22px,4.2vw,30px);
+  color:#fff; /* 背景画像の上で見やすい白 */
+  margin:0;
+  letter-spacing:.12em;
+  font-weight:600;
+  text-shadow:0 2px 6px rgba(0,0,0,.8), 0 0 10px rgba(0,0,0,.5);
+  display:inline-block;
+  padding-bottom:10px; /* 装飾が被らない余白 */
+  border-bottom:none;
+  position:relative; /* 装飾の基準 */
+}
+
+/* ❶ 下線：金箔の反射ライン（シャンッ…と横切る） */
+header.site-header h1::after{
+  content:"";
+  position:absolute;
+  left:50%; bottom:-12px; transform:translateX(-50%);
+  width:84px; height:2px; border-radius:2px;
+  /* 背景を「固定の金ライン」＋「動くハイライト」の2層に */
+  background:
+    linear-gradient(to right, transparent, #d4b88c, #f2e2ba, #d4b88c, transparent) center/100% 2px no-repeat,
+    linear-gradient(90deg, transparent 0%, rgba(255,255,255,1) 50%, transparent 100%) -60px center/40px 2px no-repeat;
+  box-shadow: 0 0 10px rgba(212,175,55,.3);
+  animation: sheen 4.5s linear infinite;        /* 少し速く */
+}
+
+/* ❷ ❁：夜のギャラリー呼吸ゴールド（ゆっくりver） */
+header.site-header h1::before{
+  content:"❁";
+  position:absolute;
+  left:50%; bottom:-34px; transform:translateX(-50%) scale(1);
+  font-size:1.4rem;
+  color:#d4b88c;
+  opacity:.8;
+  text-shadow:
+    0 0 6px rgba(255,245,220,.8),
+    0 0 12px rgba(255,230,180,.7),
+    0 0 20px rgba(212,175,55,.5);
+  animation: petalGlow 3.2s ease-in-out infinite;
+}
+
+/* ❸ キーフレーム：反射線が左→右へ走る */
+@keyframes sheen{
+  0%   { background-position: center, -60px center; }
+  50%  { background-position: center, 42px center; } /* 中央を通過 */
+  100% { background-position: center, 140px center; } /* 右外へ */
+}
+
+/* ❹ 既存のpetalGlow */
+@keyframes petalGlow{
+  0%,100%{
+    opacity:.6; transform:translateX(-50%) scale(.95);
+    text-shadow:
+      0 0 5px rgba(255,240,210,.6),
+      0 0 10px rgba(212,175,55,.4);
+  }
+  50%{
+    opacity:1; transform:translateX(-50%) scale(1.55);
+    text-shadow:
+      0 0 20px rgba(255,250,210,.9),
+      0 0 36px rgba(255,220,160,.8),
+      0 0 55px rgba(212,175,55,.9);
+  }
+}
+
+/* ❺ 動きが苦手な方への配慮（OS設定に追従） */
+@media (prefers-reduced-motion: reduce){
+  header.site-header h1::before,
+  header.site-header h1::after{ animation: none !important; }
+}
+
+/* グローバルナビ（細めで上品） */
+header.site-header .global-nav{
+  margin-top:26px;
+}
+
+header.site-header .global-nav a{
+  display:inline-block; padding:6px 10px; margin:0 10px;
+  color:#fff; text-decoration:none; font-size:15px;
+  border-bottom:1px solid transparent;
+  transition: border-bottom-color .3s ease, color .3s ease;
+  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+
+header.site-header .global-nav a:hover{
+  border-bottom-color:#fff;
+  color:#f2e2ba;
+}
+
+/* モバイル微調整 */
+@media (max-width:480px){
+  header.site-header{ padding:14px 10px 24px; }
+  header.site-header .global-nav a{ margin:0 6px; font-size:14px; }
+}
+
+/* ---- ヒーロー ---- */
+.hero{
+  position: relative;
+  height: 100vh; /* 画面いっぱい（上下とも） */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: url("images/main_background.jpg") center/cover no-repeat;
+  color: #fff;
+  padding: 0;
+  margin: 0;
+}
+.hero::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+.hero .container{
+  position: relative;
+  z-index: 1;
+  margin-top: 20vh; /* 文字をさらに下に配置 */
+}
+.hero h1{
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+.hero .lead{
+  font-size: clamp(16px, 2.2vw, 18px);
+  color: #fff;
+  max-width: 68ch;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+  margin: 0 auto 2rem;
+}
+.hero .btn{
+  padding: 1rem 3.5rem; /* 横幅を大きく */
+  font-size: 1.05rem;
+  margin-top: 3rem; /* ボタンを下に配置 */
+}
+
+/* ---- リスト（サービス内容） ---- */
+ul,ol{padding-left:1.2em; margin: .6em 0 0}
+.section ul.check{
+  list-style:none; padding:0; margin:0; display:grid; gap:12px
+}
+.section ul.check li{
+  padding-left:28px; position:relative; color:var(--ink);
+}
+.section ul.check li::before{
+  content:"✔"; position:absolute; left:0; top:0; color:var(--success); font-weight:700
+}
+
+/* ---- ボタン（以前のデザイン） ---- */
+.button, button, .btn, a.button {
+  position: relative;
+  display: inline-block;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(216,163,157,0.96), rgba(216,163,157,0.88));
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid #CBB26A;
+  padding: .85em 1.4em;
+  font-weight: 600;
+  letter-spacing: .04em;
+  box-shadow: 0 6px 18px rgba(80,90,60,.25);
+  transition: all .25s ease;
+  cursor: pointer;
+}
+.button::after, .btn::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.button:hover, .btn:hover {
+  background: linear-gradient(145deg, #EDE3B9, #D8A39D);
+  color: #2E2B29;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(80,90,60,.28);
+  text-decoration: none;
+}
+.btn.ghost{
+  background: transparent;
+  border: 2px solid #CBB26A;
+  color: #CBB26A;
+}
+.btn.ghost::after {
+  display: none;
+}
+.btn.ghost:hover{
+  background: #CBB26A;
+  color: #fff;
+}
+
+/* ---- 教室スケジュール ---- */
+.schedule{
+  display:grid; gap:6px;
+  max-width: 32rem;
+  padding:16px 18px; background:var(--paper); border:1px solid var(--line);
+  border-radius: var(--radius);
+}
+.schedule strong{display:block; font-weight:700}
+.time-row{display:flex; justify-content:space-between}
+.time-row span{color:var(--ink-2)}
+
+/* ---- 絵画教室セクション ---- */
+.art-class-info .section-image{
+  margin: 20px auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  max-width: 600px; /* 画像サイズを制限 */
+}
+.art-class-info .icon{
+  margin-right: 8px;
+}
+.note{
+  font-size: 14px;
+  color: var(--ink-2);
+  padding: 12px;
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  margin-top: 16px;
+}
+
+/* ---- ギャラリー ---- */
+.gallery{
+  display:grid; gap:14px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-top: 18px;
+}
+.card{
+  background:var(--paper); border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card a{
+  display: block;
+}
+.card img{aspect-ratio: 4/3; object-fit:cover}
+.card .meta{padding:10px 12px; font-size:14px; color:var(--ink-2)}
+.card:hover{transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0,0,0,.08)}
+
+/* ---- ニュース ---- */
+.news-section{
+  background: var(--bg);
+}
+.news-item{
+  padding:16px; background:var(--paper); border:1px solid var(--line); border-radius:12px;
+  margin-bottom: 16px;
+}
+.news-item h3{margin-bottom:.4em}
+.read-more{display:inline-block; margin-top:8px; color: var(--accent); font-weight: 600}
+.read-more:hover{color: var(--accent-2)}
+
+/* ---- サポートセクション ---- */
+.support-us{
+  position: relative;
+  background: url("images/gallery_sample4.jpg") center/cover no-repeat;
+  text-align: center;
+  padding: clamp(60px, 8vw, 100px) 0;
+  color: #fff;
+}
+.support-us::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 0;
+}
+.support-us .container {
+  position: relative;
+  z-index: 1;
+}
+.support-us h2 {
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+  color: #fff;
+}
+.support-us p {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+/* ---- フッター ---- */
+/* --- Neutral Elegant Footer (Grayish Pink Beige ver.) --- */
+footer.site-footer {
+  background: linear-gradient(to top, #eee8e5 0%, #faf8f6 85%);
+  color: #5c5551;
+  text-align: center;
+  padding: 48px 20px 36px;
+  border-top: 1px solid rgba(200, 168, 162, 0.25);
+  position: relative;
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+}
+
+/* 上部のライン：ローズグレイ×控えめな光 */
+footer.site-footer::before {
+  content: "";
+  display: block;
+  width: 65%;
+  height: 1px;
+  margin: 0 auto 26px;
+  background: linear-gradient(to right, transparent, #cbaea7, transparent);
+  opacity: 0.5;
+  box-shadow: 0 0 10px rgba(203, 174, 167, 0.15);
+}
+
+/* ブランド名 */
+footer.site-footer .footer-brand {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1rem;
+  color: #625a55;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+  position: relative;
+}
+footer.site-footer .footer-brand::before {
+  content: "❁";
+  color: #cbaea7; /* ローズグレイ */
+  margin-right: 6px;
+  font-size: 1.1rem;
+  text-shadow: 0 0 5px rgba(245, 230, 225, 0.6);
+}
+
+/* SNSアイコン */
+footer.site-footer .footer-social {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 12px 0 16px;
+}
+footer.site-footer .footer-social a {
+  color: #9a8e87;
+  margin: 0 10px;
+  font-size: 1.15rem;
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+footer.site-footer .footer-social a:hover {
+  color: #cbaea7;
+  text-shadow: 0 0 6px rgba(203, 174, 167, 0.6);
+}
+
+/* コピーライト */
+footer.site-footer small {
+  display: block;
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: #7e756f;
+  letter-spacing: 0.04em;
+}
+
+/* 下部の影：ラベンダーグレイ系で締める */
+footer.site-footer::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(to bottom, rgba(90, 80, 75, 0.08), rgba(60, 50, 45, 0.18));
+  filter: blur(3px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* 既存のクラスとの互換性 */
+.footer-title, .footer-brand {
+  font-weight: 700;
+}
+.footer-icons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin: 12px 0 16px;
+}
+.copyright {
+  display: block;
+  margin-top: 18px;
+  font-size: 0.8rem;
+  color: #877a73;
+}
+
+/* ---- 画像 ---- */
+figure{margin:0}
+figure img{border-radius: 10px}
+.section-image{
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 20px 0;
+}
+
+/* ---- アクセシビリティ＆モーション控えめ ---- */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important; transition:none!important}
+}
+
+/* ---- レスポンシブ微調整 ---- */
+@media (max-width: 768px){
+  .nav{gap:10px}
+  .site-header .wrap{padding:10px 0; flex-direction: column}
+  .container{width:min(100%, 92%)}
+  .schedule{max-width:100%}
+  .hero{
+    min-height: 100vh; /* スマホで画面いっぱいに */
+    padding: clamp(60px, 10vw, 80px) 0;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 6vw, 36px);
+  }
+  .hero .lead {
+    font-size: clamp(14px, 3.5vw, 18px);
+  }
+  .gallery{
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+}
+
+/* ---- ヘルパー（余白ユーティリティ） ---- */
+.mt-0{margin-top:0!important}
+.mt-1{margin-top:8px!important}
+.mt-2{margin-top:16px!important}
+.mt-3{margin-top:24px!important}
+.mt-4{margin-top:32px!important}
+.mb-0{margin-bottom:0!important}
+.mb-1{margin-bottom:8px!important}
+.mb-2{margin-bottom:16px!important}
+.mb-3{margin-bottom:24px!important}
+.mb-4{margin-bottom:32px!important}
+.center{text-align:center}
+.center-button{text-align:center; margin-top:20px}
